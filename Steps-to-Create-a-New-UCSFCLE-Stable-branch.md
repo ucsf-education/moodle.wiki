@@ -26,17 +26,54 @@ upstream	https://github.com/moodle/moodle.git (push)
 
 # Create `UCSFCLE_501_STABLE`
 ## Find out the latest tag on `MOODLE_501_STABLE`, e.g. v5.1.3
-We do not want the + version (e.g v5.1.3+)
+We do not want the + version (e.g v5.1.3+) because it appeared to be less stable from past experience.
 ## Find out the latest 5.1 version
 ```
 git tag 'v5.1.*'
 ```
-## Create `UCSFCLE_501_STABLE` with the latest tag
+## Create `UCSFCLE_501_STABLE` with the latest tag (in this example, we find v5.1.3 is the latest release)
 ```
 git checkout v5.1.3
 git checkout -b UCSFCLE_501_STABLE
 git push --set-upstream origin UCSFCLE_501_STABLE
 ```
+
+## Update `.github/workflows/push.yml`
+- Add `UCSFCLE_[0-9]+_STABLE` to `on:push:branches-ignore:` so that it won't trigger another run when we merge a pull request (because it has already run with the pull request before the merge).
+- Configure it to run on pull request. Add `on:pull_request:`
+- Enable submodule checkout in `name: Checking out code from ${{ env.GITHUB_REF_SLUG }}`
+```diff
+  PHPUnit:
+    ... ...
+    steps:
+      - name: Checking out code from ${{ env.GITHUB_REF_SLUG }}
+        uses: actions/checkout@v4
++       with:
++         submodules: true
+```
+
+The final should look like this:
+```diff
+on:
+  push:
+    branches-ignore:
+      - main
+      - MOODLE_[0-9]+_STABLE
++     - UCSFCLE_[0-9]+_STABLE
+  workflow_dispatch:
+  ... ...
++ pull_request:
+... ...
+  PHPUnit:
+    ... ...
+    steps:
+      - name: Checking out code from ${{ env.GITHUB_REF_SLUG }}
+        uses: actions/checkout@v4
++       with:
++         submodules: true
+```
+## Add `.github/dependbots`
+
 
 ## Add `.tugboat/config.yml`
 
