@@ -203,9 +203,33 @@ services:
           FLUSH PRIVILEGES;"
 ```
 
-## Add a submodule
+## Enable Dependabot by adding `.github/dependabot.yml`
+Make sure update `target-branch` to this new branch, e.g. `UCSFCLE_501_STABLE`
 
-## Add `.github/dependbots` with the first submodule
+```yml
+version: 2
+
+updates:
+  - package-ecosystem: "gitsubmodule"
+    directory: "/"
+    schedule:
+      interval: "daily"
+      time: "05:00"
+    # The limit on the number of maximum number of pull requests for version updates open at any time.
+    open-pull-requests-limit: 10
+
+    # PRs will target this branch (the branch in your repo)
+    target-branch: "UCSFCLE_501_STABLE"
+
+    # Ignore specific submodules by name/pattern
+    ignore:
+      # Ignore by submodule path (common)
+      - dependency-name: "availability/condition/mobileapp"
+      - dependency-name: "lib/editor/tiny/plugins/fontcolor"
+
+```
+
+## Add a submodule
 
 ## Enable Sandbox deployment
 Add this code to the end of `.github/workflow/push.yml`.
