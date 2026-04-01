@@ -42,6 +42,8 @@ git push --set-upstream origin UCSFCLE_501_STABLE
 - Add `UCSFCLE_[0-9]+_STABLE` to `on:push:branches-ignore:` so that it won't trigger another run when we merge a pull request (because it has already run with the pull request before the merge).
 - Configure it to run on pull request. Add `on:pull_request:`
 - Enable submodule checkout in `name: Checking out code from ${{ env.GITHUB_REF_SLUG }}`
+- Change the PHP version to match what we will use in production, under `jobs:PHPUnit:strategy:matrix:include`.
+- Also, comment out PostgreSQL testing.
 ```diff
   PHPUnit:
     ... ...
@@ -76,11 +78,28 @@ jobs:
   ... ...
   PHPUnit:
     ... ...
+     strategy:
+      fail-fast: false
+      matrix:
+        include:
+        # MySQL builds always run with the lowest PHP supported version.
+          - os: ubuntu-24.04
++           # We are only testing with PHP 8.4 (the version on production) instead of minimum supported version, 8.2.
++           php: 8.4
+            extensions:
+            db: mysqli
++         # Disable testing with PostgreSQL for now since we are not using it.
++         # # PostgreSQL builds always run with the highest PHP supported version.
++         # - os: ubuntu-24.04
++         #   php: 8.4
++         #   db: pgsql
+    ... ...
     steps:
       - name: Checking out code from ${{ env.GITHUB_REF_SLUG }}
         uses: actions/checkout@v4
 +       with:
 +         submodules: true
+
 ```
 
 ## Add `.tugboat/config.yml`
