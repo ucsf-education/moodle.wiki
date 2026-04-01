@@ -41,9 +41,9 @@ git push --set-upstream origin UCSFCLE_501_STABLE
 ## Update `.github/workflows/push.yml`
 - Add `UCSFCLE_[0-9]+_STABLE` to `on:push:branches-ignore:` so that it won't trigger another run when we merge a pull request (because it has already run with the pull request before the merge).
 - Configure it to run on pull request. Add `on:pull_request:`
-- Enable submodule checkout in `name: Checking out code from ${{ env.GITHUB_REF_SLUG }}`
 - Change the PHP version to match what we will use in production, under `jobs:PHPUnit:strategy:matrix:include`.
 - Also, comment out PostgreSQL testing.
+- Enable submodule checkout in `name: Checking out code from ${{ env.GITHUB_REF_SLUG }}`
 ```diff
   PHPUnit:
     ... ...
