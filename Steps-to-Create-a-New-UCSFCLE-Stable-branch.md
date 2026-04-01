@@ -203,6 +203,8 @@ services:
           FLUSH PRIVILEGES;"
 ```
 
+## Add a submodule
+
 ## Enable Dependabot by adding `.github/dependabot.yml`
 Make sure update `target-branch` to this new branch, e.g. `UCSFCLE_501_STABLE`
 
@@ -228,8 +230,6 @@ updates:
       - dependency-name: "lib/editor/tiny/plugins/fontcolor"
 
 ```
-
-## Add a submodule
 
 ## Enable Sandbox deployment
 Add this code to the end of `.github/workflow/push.yml`.
