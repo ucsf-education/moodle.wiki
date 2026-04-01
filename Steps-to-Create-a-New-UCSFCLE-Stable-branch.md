@@ -95,6 +95,16 @@ jobs:
 +         #   db: pgsql
     ... ...
     steps:
+      ... ...
++     # - name: Setting up DB pgsql
++     #   if: ${{ matrix.db == 'pgsql' }}
++     #   uses: m4nu56/postgresql-action@v1
++     #   with:
++     #     postgresql version: 15
++     #     postgresql db: test
++     #     postgresql user: test
++     #     postgresql password: test
+      ... ...
       - name: Checking out code from ${{ env.GITHUB_REF_SLUG }}
         uses: actions/checkout@v4
 +       with:
