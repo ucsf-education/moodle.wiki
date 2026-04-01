@@ -112,6 +112,18 @@ jobs:
 
 ```
 
+## Add Kaltura's Plugins
+### Find out the latest Kaltura tag for Moodle 5.1
+Kaltura names its tags with kaltura's version number first, follows by a hyphen and then the Moodle version, e.g. 4.5.3-5.1
+```
+# Run this to find out the latest tag for Moodle 5.1
+git tag --list '*-5.1'
+```
+We found `4.5.3-5.1` to be the latest tag. Merge this tag to `UCSFCLE_501_STABLE`.
+```
+git merge -X ours --allow-unrelated-histories 4.5.3-5.1
+```
+
 ## Add `.tugboat/config.yml`
 ```yml
 services:
@@ -189,18 +201,6 @@ services:
         - mariadb -e "CREATE DATABASE IF NOT EXISTS ${MOODLE_DBNAME};
           GRANT ALL PRIVILEGES ON moodle.* TO '${MOODLE_DBNAME}'@'%' IDENTIFIED BY '${MOODLE_DBPASS}';
           FLUSH PRIVILEGES;"
-```
-
-## Add Kaltura's Plugins
-### Find out the latest Kaltura tag for Moodle 5.1
-Kaltura names its tags with kaltura's version number first, follows by a hyphen and then the Moodle version, e.g. 4.5.3-5.1
-```
-# Run this to find out the latest tag for Moodle 5.1
-git tag --list '*-5.1'
-```
-We found `4.5.3-5.1` to be the latest tag. Merge this tag to `UCSFCLE_501_STABLE`.
-```
-git merge -X ours --allow-unrelated-histories 4.5.3-5.1
 ```
 
 ## Add a submodule
