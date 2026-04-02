@@ -113,16 +113,26 @@ jobs:
 ```
 
 ## Add Kaltura's Plugins
+Are we using our mirror repo? If yes, follow the [instructions](https://github.com/ucsf-education/kaltura-moodle_plugin/wiki#instructions-to-rebase-from-kaltura) to create a new `UCSFCLE_*_STABLE` branch, e.g. `UCSFCLE_501_STABLE`. Once it is created, run this to merge to this branch:
+```sh
+git fetch ucsf-kaltura
+git merge -X ours --allow-unrelated-histories ucsf-kaltura/UCSFCLE_501_STABLE
+```
+
+If we are using the Kaltura repo, find out the tag that we want to use and follow the instructions below.
+
 ### Find out the latest Kaltura tag for Moodle 5.1
 Kaltura names its tags with kaltura's version number first, follows by a hyphen and then the Moodle version, e.g. 4.5.3-5.1
-```
+
+```sh
 # Run this to find out the latest tag for Moodle 5.1
 git tag --list '*-5.1'
 ```
 We found `4.5.3-5.1` to be the latest tag. Merge this tag to `UCSFCLE_501_STABLE`.
-```
+```sh
 git merge -X ours --allow-unrelated-histories 4.5.3-5.1
 ```
+
 
 ## Add `.tugboat/config.yml`
 ```yml
