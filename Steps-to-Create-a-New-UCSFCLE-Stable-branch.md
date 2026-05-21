@@ -217,6 +217,7 @@ services:
 
 ## Enable Dependabot by adding `.github/dependabot.yml`
 Make sure update `target-branch` to this new branch, e.g. `UCSFCLE_501_STABLE`
+https://github.com/ctam/moodle/blob/UCSFCLE_501_STABLE/.github/dependabot.yml
 
 ```yml
 version: 2
@@ -233,13 +234,9 @@ updates:
     # PRs will target this branch (the branch in your repo)
     target-branch: "UCSFCLE_501_STABLE"
 
-    # Ignore specific submodules by name/pattern
-    ignore:
-      # Ignore by submodule path (common)
-      - dependency-name: "availability/condition/mobileapp"
-      - dependency-name: "lib/editor/tiny/plugins/fontcolor"
-
 ```
+## Add `dependabot-submodule-tag-alignment.yml` workflow
+https://github.com/ctam/moodle/blob/UCSFCLE_501_STABLE/.github/workflows/dependabot-submodule-tag-alignment.yml
 
 ## Enable Sandbox deployment
 Add this code to the end of `.github/workflow/push.yml`.
