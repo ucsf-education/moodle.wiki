@@ -1,4 +1,4 @@
-In this example, we are going to create a new stable branch called `UCSFCLE_501_STABLE`, which shares the same base as Moodle 5.1, `MOODLE_501_STABLE`.
+In this example, we are going to create a new stable branch called `UCSFCLE_502_STABLE`, which shares the same base as Moodle 5.2, `MOODLE_502_STABLE`.
 
 # Environment Setup
 ## Clone from this [repo](https://github.com/ucsf-education/moodle)
@@ -24,19 +24,20 @@ upstream	https://github.com/moodle/moodle.git (fetch)
 upstream	https://github.com/moodle/moodle.git (push)
 ```
 
-# Create `UCSFCLE_501_STABLE`
-## Find out the latest tag on `MOODLE_501_STABLE`, e.g. v5.1.3
-We do not want the + version (e.g v5.1.3+) because it appeared to be less stable from past experience.
-## Find out the latest 5.1 version
+# Create `UCSFCLE_502_STABLE`
+## Find out the latest tag on `MOODLE_502_STABLE`, e.g. v5.2.2
+We do not want the + version (e.g v5.2.2+) because it appeared to be less stable from past experience.
+## Find out the latest 5.2 version
 ```
-git tag 'v5.1.*'
+git tag --list 'v5.2.*'
 ```
-## Create `UCSFCLE_501_STABLE` with the latest tag (in this example, we find v5.1.3 is the latest release)
+## Create `UCSFCLE_502_STABLE` with the latest tag (in this example, we find v5.2.2 is the latest release)
 ```
-git checkout v5.1.3
-git checkout -b UCSFCLE_501_STABLE
-git push --set-upstream origin UCSFCLE_501_STABLE
+git checkout v5.2.2
+git checkout -b UCSFCLE_502_STABLE
+git push --set-upstream origin UCSFCLE_502_STABLE
 ```
+> If you're working with git worktree, you can run: `git worktree add -b UCSFCLE_502_STABLE UCSFCLE_502_STABLE v5.2.2` 
 
 ## Update `.github/workflows/push.yml`
 - Add `UCSFCLE_[0-9]+_STABLE` to `on:push:branches-ignore:` so that it won't trigger another run when we merge a pull request (because it has already run with the pull request before the merge).
@@ -113,24 +114,24 @@ jobs:
 ```
 
 ## Add Kaltura's Plugins
-Are we using our mirror repo? If yes, follow the [instructions](https://github.com/ucsf-education/kaltura-moodle_plugin/wiki#instructions-to-rebase-from-kaltura) to create a new `UCSFCLE_*_STABLE` branch, e.g. `UCSFCLE_501_STABLE`. Once it is created, run this to merge to this branch:
+Are we using our mirror repo? If yes, follow the [instructions](https://github.com/ucsf-education/kaltura-moodle_plugin/wiki#instructions-to-rebase-from-kaltura) to create a new `UCSFCLE_*_STABLE` branch, e.g. `UCSFCLE_502_STABLE`. Once it is created, run this to merge to this branch:
 ```sh
 git fetch ucsf-kaltura
-git merge -X ours --allow-unrelated-histories ucsf-kaltura/UCSFCLE_501_STABLE
+git merge -X ours --allow-unrelated-histories ucsf-kaltura/UCSFCLE_502_STABLE
 ```
 
 If we are using the Kaltura repo, find out the tag that we want to use and follow the instructions below.
 
-### Find out the latest Kaltura tag for Moodle 5.1
-Kaltura names its tags with kaltura's version number first, follows by a hyphen and then the Moodle version, e.g. 4.5.3-5.1
+### Find out the latest Kaltura tag for Moodle 5.2
+Kaltura names its tags with kaltura's version number first, follows by a hyphen and then the Moodle version, e.g. 4.5.3-5.2
 
 ```sh
-# Run this to find out the latest tag for Moodle 5.1
-git tag --list '*-5.1'
+# Run this to find out the latest tag for Moodle 5.2
+git tag --list '*-5.2'
 ```
-We found `4.5.3-5.1` to be the latest tag. Merge this tag to `UCSFCLE_501_STABLE`.
+We found `4.5.3-5.2` to be the latest tag. Merge this tag to `UCSFCLE_502_STABLE`.
 ```sh
-git merge -X ours --allow-unrelated-histories 4.5.3-5.1
+git merge -X ours --allow-unrelated-histories 4.5.3-5.2
 ```
 
 
@@ -216,8 +217,8 @@ services:
 ## Add a submodule
 
 ## Enable Dependabot by adding `.github/dependabot.yml`
-Make sure update `target-branch` to this new branch, e.g. `UCSFCLE_501_STABLE`
-https://github.com/ctam/moodle/blob/UCSFCLE_501_STABLE/.github/dependabot.yml
+Make sure update `target-branch` to this new branch, e.g. `UCSFCLE_502_STABLE`
+https://github.com/ctam/moodle/blob/UCSFCLE_502_STABLE/.github/dependabot.yml
 
 ```yml
 version: 2
@@ -232,11 +233,11 @@ updates:
     open-pull-requests-limit: 10
 
     # PRs will target this branch (the branch in your repo)
-    target-branch: "UCSFCLE_501_STABLE"
+    target-branch: "UCSFCLE_502_STABLE"
 
 ```
 ## Add `dependabot-submodule-tag-alignment.yml` workflow
-https://github.com/ctam/moodle/blob/UCSFCLE_501_STABLE/.github/workflows/dependabot-submodule-tag-alignment.yml
+https://github.com/ctam/moodle/blob/UCSFCLE_502_STABLE/.github/workflows/dependabot-submodule-tag-alignment.yml
 
 ## Enable Sandbox deployment
 Add this code to the end of `.github/workflow/push.yml`.
