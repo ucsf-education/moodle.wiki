@@ -11,6 +11,7 @@ cd moodle
 ```
 git remote add upstream https://github.com/moodle/moodle.git
 git remote add kaltura https://github.com/kaltura/moodle_plugin.git
+git remote add ucsf-kaltura https://github.com/ucsf-education/kaltura-moodle_plugin.git
 
 git fetch --all
 ```
@@ -20,6 +21,8 @@ kaltura	https://github.com/kaltura/moodle_plugin.git (fetch)
 kaltura	https://github.com/kaltura/moodle_plugin.git (push)
 origin	https://github.com/ucsf-education/moodle.git (fetch)
 origin	https://github.com/ucsf-education/moodle.git (push)
+ucsf-kaltura    https://github.com/ucsf-education/kaltura-moodle_plugin (fetch)
+ucsf-kaltura    https://github.com/ucsf-education/kaltura-moodle_plugin (push)
 upstream	https://github.com/moodle/moodle.git (fetch)
 upstream	https://github.com/moodle/moodle.git (push)
 ```
@@ -41,7 +44,13 @@ git push --set-upstream origin UCSFCLE_502_STABLE
 
 ## Update `.github/workflows/push.yml`
 - Add `UCSFCLE_[0-9]+_STABLE` to `on:push:branches-ignore:` so that it won't trigger another run when we merge a pull request (because it has already run with the pull request before the merge).
-- Configure it to run on pull request. Add `on:pull_request:`
+- Configure it to run on pull request on our UCSFCLE branches. Add: 
+```diff
+   on:
++    pull_request:
++      branches:
++        - UCSFCLE_[0-9]+_STABLE
+```
 - Change the PHP version to match what we will use in production, under `jobs:PHPUnit:strategy:matrix:include`.
 - Also, comment out PostgreSQL testing.
 - Enable submodule checkout in `name: Checking out code from ${{ env.GITHUB_REF_SLUG }}`
@@ -66,6 +75,8 @@ on:
   workflow_dispatch:
   ... ...
 + pull_request:
++      branches:
++        - UCSFCLE_[0-9]+_STABLE
 ... ...
 jobs:
   Grunt:
@@ -85,7 +96,7 @@ jobs:
         include:
         # MySQL builds always run with the lowest PHP supported version.
           - os: ubuntu-24.04
-+           # We are only testing with PHP 8.4 (the version on production) instead of minimum supported version, 8.2.
++           # We are only testing with PHP 8.4 (the version on production) instead of minimum supported version, 8.3.
 +           php: 8.4
             extensions:
             db: mysqli
@@ -96,15 +107,6 @@ jobs:
 +         #   db: pgsql
     ... ...
     steps:
-      ... ...
-+     # - name: Setting up DB pgsql
-+     #   if: ${{ matrix.db == 'pgsql' }}
-+     #   uses: m4nu56/postgresql-action@v1
-+     #   with:
-+     #     postgresql version: 15
-+     #     postgresql db: test
-+     #     postgresql user: test
-+     #     postgresql password: test
       ... ...
       - name: Checking out code from ${{ env.GITHUB_REF_SLUG }}
         uses: actions/checkout@v4
@@ -129,11 +131,15 @@ Kaltura names its tags with kaltura's version number first, follows by a hyphen 
 # Run this to find out the latest tag for Moodle 5.2
 git tag --list '*-5.2'
 ```
-We found `4.5.3-5.2` to be the latest tag. Merge this tag to `UCSFCLE_502_STABLE`.
+We found `4.5.4-5.2` to be the latest tag. Merge this tag to `UCSFCLE_502_STABLE`.
 ```sh
-git merge -X ours --allow-unrelated-histories 4.5.3-5.2
+git merge -X ours --allow-unrelated-histories 4.5.4-5.2
 ```
 
+## Apply Moodle 5.2 core fixes and patches
+```sh
+git merge MDL-87086-MOODLE_502_STABLE
+```
 
 ## Add `.tugboat/config.yml`
 ```yml
