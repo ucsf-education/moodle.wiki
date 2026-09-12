@@ -146,8 +146,10 @@ git commit
 > ```
 
 ## Apply Moodle 5.2 core fixes and patches
+
+- Cherry-pick [MDL-87086](https://moodle.atlassian.net/browse/MDL-87086) for Moodle 5.2 on @ctam:moodle/MDL-87086-MOODLE_502_STABLE
 ```sh
-git merge MDL-87086-MOODLE_502_STABLE
+git cherry-pick 6535f1e1e61
 ```
 
 ## Add `.tugboat/config.yml`
