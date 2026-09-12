@@ -152,6 +152,15 @@ git commit
 git cherry-pick 6535f1e1e61
 ```
 
+## Add workflow to keep Moodle updated (automatically create PR for minor, 5.2.*, updates)
+- Add `merge-latest-upstream-tag.yml`, e.g. https://github.com/ucsf-education/moodle/blob/UCSFCLE_501_STABLE/.github/workflows/merge-latest-upstream-tag.yml
+```sh
+git cherry-pick 9c815b5a6a7
+```
+
+- Add `merge-latest-upstream-tag-scheduled.yml`, e.g. https://github.com/ucsf-education/moodle/blob/UCSFCLE_501_STABLE/.github/workflows/merge-latest-upstream-tag-scheduled.yml
+> *Don't just copy the file, edit it for the current Moodle version
+
 ## Add `.tugboat/config.yml`
 ```yml
 services:
@@ -227,7 +236,7 @@ services:
         - export MYSQL_PASSWORD=${MOODLE_DBPASS}
 
         - mariadb -e "CREATE DATABASE IF NOT EXISTS ${MOODLE_DBNAME};
-          GRANT ALL PRIVILEGES ON moodle.* TO '${MOODLE_DBNAME}'@'%' IDENTIFIED BY '${MOODLE_DBPASS}';
+          GRANT ALL PRIVILEGES ON ${MOODLE_DBNAME}.* TO '${MOODLE_DBNAME}'@'%' IDENTIFIED BY '${MOODLE_DBPASS}';
           FLUSH PRIVILEGES;"
 ```
 
