@@ -272,7 +272,7 @@ updates:
 ## Add `dependabot-submodule-tag-alignment.yml` workflow
 e.g. https://github.com/ctam/moodle/blob/UCSFCLE_501_STABLE/.github/workflows/dependabot-submodule-tag-alignment.yml
 
-# When this branch is ready for UTA testing, enable these:
+# When this branch is ready for UTA testing, enable the followings as needed.
 
 ## Enable Sandbox deployment
 Add this code to the end of `.github/workflow/push.yml`.
