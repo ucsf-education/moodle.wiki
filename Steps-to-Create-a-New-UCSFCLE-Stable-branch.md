@@ -116,25 +116,34 @@ jobs:
 ```
 
 ## Add Kaltura's Plugins
-Are we using our mirror repo? If yes, follow the [instructions](https://github.com/ucsf-education/kaltura-moodle_plugin/wiki#instructions-to-rebase-from-kaltura) to create a new `UCSFCLE_*_STABLE` branch, e.g. `UCSFCLE_502_STABLE`. Once it is created, run this to merge to this branch:
+Are we using our mirror repo? If the Kaltura's repo does not create a clean build, then yes, and follow the [instructions](https://github.com/ucsf-education/kaltura-moodle_plugin/wiki#instructions-to-rebase-from-kaltura) to **create a new `UCSFCLE_*_STABLE` branch, e.g. `UCSFCLE_502_STABLE` on our [mirror repo](https://github.com/ucsf-education/kaltura-moodle_plugin)**. Once it is created, come back and run these commands to merge to this branch:
+
 ```sh
 git fetch ucsf-kaltura
-git merge -X ours --allow-unrelated-histories ucsf-kaltura/UCSFCLE_502_STABLE
+git --no-commit merge -X ours --allow-unrelated-histories ucsf-kaltura/UCSFCLE_502_STABLE
 ```
 
-If we are using the Kaltura repo, find out the tag that we want to use and follow the instructions below.
+Check the merge status (make sure no conflicts): `git status`
 
-### Find out the latest Kaltura tag for Moodle 5.2
-Kaltura names its tags with kaltura's version number first, follows by a hyphen and then the Moodle version, e.g. 4.5.3-5.2
-
+Then remove any additional workflow files, e.g. `github/workflows/moodle-ci.yml` and commit:
 ```sh
-# Run this to find out the latest tag for Moodle 5.2
-git tag --list '*-5.2'
+git rm .github/workflows/moodle-ci.yml
+git commit
 ```
-We found `4.5.4-5.2` to be the latest tag. Merge this tag to `UCSFCLE_502_STABLE`.
-```sh
-git merge -X ours --allow-unrelated-histories 4.5.4-5.2
-```
+
+> If we are using the Kaltura repo (**which we are not for Moodle 5.2**), find out the tag that we want to use and follow the instructions below.
+> 
+> ### Find out the latest Kaltura tag for Moodle 5.2
+> Kaltura names its tags with kaltura's version number first, follows by a hyphen and then the Moodle version, e.g. 4.5.3-5.2
+> 
+> ```sh
+> # Run this to find out the latest tag for Moodle 5.2
+> git tag --list '*-5.2'
+> ```
+> We found `4.5.4-5.2` to be the latest tag. Merge this tag to `UCSFCLE_502_STABLE`.
+> ```sh
+> git merge -X ours --allow-unrelated-histories 4.5.4-5.2
+> ```
 
 ## Apply Moodle 5.2 core fixes and patches
 ```sh
