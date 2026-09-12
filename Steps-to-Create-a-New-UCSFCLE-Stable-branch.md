@@ -243,9 +243,9 @@ services:
 ## Add a submodule
 
 ## Enable Dependabot by adding `.github/dependabot.yml`
-Make sure update `target-branch` to this new branch, e.g. `UCSFCLE_502_STABLE`
-https://github.com/ctam/moodle/blob/UCSFCLE_502_STABLE/.github/dependabot.yml
+Make sure update `target-branch` to this new branch, e.g. `UCSFCLE_502_STABLE`.
 
+e.g. https://github.com/ctam/moodle/blob/UCSFCLE_501_STABLE/.github/dependabot.yml
 ```yml
 version: 2
 
@@ -255,15 +255,24 @@ updates:
     schedule:
       interval: "daily"
       time: "05:00"
+      timezone: "America/Los_Angeles"
+      
+    # Default cooldown is 3 days and the minimum for cooldown is 1 day. 
+    # Override default cooldown to 1 day so we can decide cooldown period after PR review
+    cooldown:
+      default-days: 1
+      
     # The limit on the number of maximum number of pull requests for version updates open at any time.
     open-pull-requests-limit: 10
 
     # PRs will target this branch (the branch in your repo)
     target-branch: "UCSFCLE_502_STABLE"
-
 ```
+
 ## Add `dependabot-submodule-tag-alignment.yml` workflow
-https://github.com/ctam/moodle/blob/UCSFCLE_502_STABLE/.github/workflows/dependabot-submodule-tag-alignment.yml
+e.g. https://github.com/ctam/moodle/blob/UCSFCLE_501_STABLE/.github/workflows/dependabot-submodule-tag-alignment.yml
+
+# When this branch is ready for UTA testing, enable these:
 
 ## Enable Sandbox deployment
 Add this code to the end of `.github/workflow/push.yml`.
