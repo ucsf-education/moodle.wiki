@@ -120,14 +120,14 @@ Are we using our mirror repo? If the Kaltura's repo does not create a clean buil
 
 ```sh
 git fetch ucsf-kaltura
-git --no-commit merge -X ours --allow-unrelated-histories ucsf-kaltura/UCSFCLE_502_STABLE
+git merge --no-commit -X ours --allow-unrelated-histories ucsf-kaltura/UCSFCLE_502_STABLE
 ```
 
 Check the merge status (make sure no conflicts): `git status`
 
 Then remove any additional workflow files, e.g. `github/workflows/moodle-ci.yml` and commit:
 ```sh
-git rm .github/workflows/moodle-ci.yml
+git rm --force .github/workflows/moodle-ci.yml
 git commit
 ```
 
