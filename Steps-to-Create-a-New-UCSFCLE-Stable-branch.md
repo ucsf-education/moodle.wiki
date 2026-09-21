@@ -159,7 +159,8 @@ git cherry-pick 9c815b5a6a7
 ```
 
 - Add `merge-latest-upstream-tag-scheduled.yml`, e.g. https://github.com/ucsf-education/moodle/blob/UCSFCLE_501_STABLE/.github/workflows/merge-latest-upstream-tag-scheduled.yml
-> *Don't just copy the file, edit it for the current Moodle version
+
+**DO NOT just copy the file, EDIT it for the current Moodle version**
 
 ## Add `.tugboat/config.yml`
 ```yml
