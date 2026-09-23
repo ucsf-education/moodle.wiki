@@ -42,11 +42,17 @@ git push --set-upstream origin UCSFCLE_502_STABLE
 ```
 > If you're working with git worktree, you can run: `git worktree add -b UCSFCLE_502_STABLE UCSFCLE_502_STABLE v5.2.2` 
 
-## Update `.github/workflows/push.yml`
+## Update `.github/workflows/push.yml` and `.github.com/workflows/composed.yml`
 - Add `UCSFCLE_[0-9]+_STABLE` to `on:push:branches-ignore:` so that it won't trigger another run when we merge a pull request (because it has already run with the pull request before the merge).
 - Configure it to run on pull request on our UCSFCLE branches. Add: 
 ```diff
    on:
+     push:
+       branches-ignore:
+         - main
+         - MOODLE_[0-9]+_STABLE
++        - UCSFCLE_[0-9]+_STABLE
+... ...
 +    pull_request:
 +      branches:
 +        - UCSFCLE_[0-9]+_STABLE
