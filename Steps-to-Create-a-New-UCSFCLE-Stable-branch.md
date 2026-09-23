@@ -153,10 +153,18 @@ git commit
 
 ## Apply Moodle 5.2 core fixes and patches
 
-- Cherry-pick [MDL-87086](https://moodle.atlassian.net/browse/MDL-87086) for Moodle 5.2 on @ctam:moodle/MDL-87086-MOODLE_502_STABLE
+- Merge/Cherry-pick* [MDL-87086](https://moodle.atlassian.net/browse/MDL-87086) for Moodle 5.2 on [@ctam:moodle/MDL-87086-MOODLE_502_STABLE](https://github.com/ctam/moodle/tree/MDL-87086-MOODLE_502_STABLE)
 ```sh
 git cherry-pick 6535f1e1e61
 ```
+
+- Merge/Cherry-pick* [MDL-88682](https://moodle.atlassian.net/browse/MDL-88682) for Moodle 5.2 on [@PhMemmel:moodle/MDL-88682-MOODLE_502_STABLE](https://github.com/PhMemmel/moodle/tree/MDL-88682-MOODLE_502_STABLE)
+```sh
+git remote add patch
+git fetch patch
+git merge patch/MDL-88682-MOODLE_502_STABLE
+```
+> *Sometimes, the merge branch contains Moodle’s additional updates (e.g., 5.2.2+), and we are currently at version 5.2.2. In such cases, we should use `git cherry-pick` instead of `git merge`.
 
 ## Add workflow to keep Moodle updated (automatically create PR for minor, 5.2.*, updates)
 - Add `merge-latest-upstream-tag.yml`, e.g. https://github.com/ucsf-education/moodle/blob/UCSFCLE_501_STABLE/.github/workflows/merge-latest-upstream-tag.yml
